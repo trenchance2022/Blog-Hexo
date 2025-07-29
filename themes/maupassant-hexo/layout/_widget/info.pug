@@ -1,0 +1,12 @@
+.widget
+  .author-info
+    a.info-avatar(href='/about/', title= __('about'))
+      img.nofancybox(src=theme.info.avatar)
+    p #{theme.info.discription}
+    - for (var i in theme.info.outlinkitem)
+      - var item = theme.info.outlinkitem[i]
+      a.info-icon(href=item.outlink, title=item.message, target='_blank', style='margin-inline:5px')
+        if item.icon_type == 'img'
+          img.nofancybox(src=url_for('img/' + item.name), style='width: 20px; height: 20px; margin-inline:5px; vertical-align: middle;')
+        else
+          i.fa(class='fa-' + item.name + '-square', style='margin-inline:5px')
